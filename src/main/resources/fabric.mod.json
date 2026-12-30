@@ -1,0 +1,21 @@
+{
+	"schemaVersion": 1,
+	"id": "blocktracer",
+	"version": "${version}",
+	"name": "Block Tracer",
+	"description": "Draws lines to nearby blocks of a type you pick in a menu.",
+	"license": "MIT",
+	"environment": "client",
+	"entrypoints": {
+		"client": ["com.example.blocktracer.BlockTracerClient"]
+	},
+	"mixins": [
+		{ "config": "blocktracer.client.mixins.json", "environment": "client" }
+	],
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.4",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}
