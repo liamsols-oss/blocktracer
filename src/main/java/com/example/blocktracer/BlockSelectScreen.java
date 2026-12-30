@@ -129,11 +129,10 @@ public class BlockSelectScreen extends Screen {
 		for (int i = 0; i < this.cells.size(); i++) {
 			int match = this.page * this.cells.size() + i;
 			Button cell = this.cells.get(i);
-			cell.visible = match < this.matches.size();
-
-			if (cell.visible) {
-				cell.setMessage(nameOf(this.matches.get(match)));
-			}
+			// Unused slots become blank, greyed-out buttons.
+			boolean used = match < this.matches.size();
+			cell.active = used;
+			cell.setMessage(used ? nameOf(this.matches.get(match)) : Component.empty());
 		}
 
 		this.previous.active = this.page > 0;
